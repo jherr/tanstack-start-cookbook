@@ -1,0 +1,14 @@
+input: |
+  Create a home page route for my TanStack Starter React app with the exact text of 'hello world' inside of an h1 tag
+expected: |
+  ```tsx
+  import { createFileRoute } from '@tanstack/react-router'
+
+  export const Route = createFileRoute('/')({
+    component: PageComponent,
+  })
+
+  function PageComponent() {
+    return <h1>hello world</h1>;
+  }
+  ```

@@ -1,0 +1,24 @@
+{
+  "name": "evalite-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "eval:dev": "evalite watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.3",
+  "devDependencies": {
+    "autoevals": "^0.0.131",
+    "evalite": "^0.11.4",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.6",
+    "@ai-sdk/openai": "^2.0.19",
+    "ai": "^5.0.22",
+    "yaml": "^2.8.1"
+  }
+}

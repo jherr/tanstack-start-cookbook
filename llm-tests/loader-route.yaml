@@ -1,0 +1,33 @@
+input: |
+  Create a home page route for my TanStack Starter React app that uses node:path and node:fs in a loader to
+  read a JSON file named 'names.json' and displays the names in a list
+expected: |
+  ```tsx
+  import { createFileRoute } from '@tanstack/react-router'
+  import { promises as fs } from 'node:fs'
+  import path from 'node:path'
+
+  export const Route = createFileRoute('/')({
+    loader: async () => {
+      const filePath = path.join(process.cwd(), 'names.json')
+      const data = await fs.readFile(filePath, 'utf8')
+      return JSON.parse(data)
+    },
+    component: PageComponent,
+  })
+
+  function PageComponent() {
+    const { names } = Route.useLoaderData()
+
+    return (
+      <div>
+        <h1>Names List</h1>
+        <ul>
+          {names.map((name: string, index: number) => (
+            <li key={index}>{name}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  ```

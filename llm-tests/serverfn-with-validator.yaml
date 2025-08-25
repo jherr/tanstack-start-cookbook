@@ -1,0 +1,35 @@
+input: |
+  Create a server function for my TanStack Starter React app takes first and last name as input and returns the full name.
+  * First name and last name are required.
+  * The server function should be named `createFullName`.
+  * The server function should be a POST request.
+  * The server function should return the full name.
+  * The server function should use zod/v4 to validate the input.
+  * The server function should be exported from the file.
+  * Commented out example usage of the server function should be provided.
+expected: |
+  ```tsx
+  import { createServerFn } from '@tanstack/react-start'
+  import { z } from 'zod/v4'
+
+  // Define the input schema using Zod
+  const NameSchema = z.object({
+    firstName: z.string(),
+    lastName: z.string(),
+  })
+
+  // Create the server function
+  export const createFullName = createServerFn({
+    method: 'POST',
+  })
+    .validator((data: unknown) => {
+      return NameSchema.parse(data)
+    })
+    .handler(async (ctx) => {
+      const { firstName, lastName } = ctx.data
+      return `Full Name: ${firstName} ${lastName}`
+    })
+
+  // Example usage of the server function
+  // const fullName = await createFullName({ firstName: 'John', lastName: 'Doe' })
+  ```

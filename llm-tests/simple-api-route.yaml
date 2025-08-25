@@ -1,0 +1,13 @@
+input: |
+  Create a simple API GET route for my TanStack Starter React app on /hello that returns a JSON object (using the json helper function from @tanstack/react-start)
+  with the key 'message' and the value 'hello world'
+expected: |
+  ```tsx
+  import { createServerFileRoute, json } from "@tanstack/react-start";
+
+  export const ServerRoute = createServerFileRoute("/hello").methods({
+    GET: async () => {
+      return json({ message: "hello world" });
+    },
+  });
+  ```
